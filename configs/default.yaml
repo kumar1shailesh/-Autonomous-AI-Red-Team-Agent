@@ -1,0 +1,42 @@
+# Main configuration — picks plugins and tunes runtime.
+# Hard safety constraints live in scope.yaml and the scope validator code;
+# they cannot be widened from this file.
+
+version: 1
+
+# ─────────────────────────────── plugin selection ───────────────────────────
+plugins:
+  llm: ollama            # ollama (default, open-source) | openai | anthropic | mock
+  recon: mock            # mock (default, deterministic) | passive_dns | nmap_safe
+  vuln: cve_offline      # cve_offline (default) | mock
+  exploit: simulated     # simulated (DEFAULT AND THE ONLY SHIPPING OPTION) | mock
+  graph: mock            # mock (default) | neo4j
+  notification: log
+
+# Hard safety constraint enforced everywhere. NEVER set "live"; this file
+# rejects any other value at startup.
+exploit_mode: simulated
+
+llm:
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3.1:8b
+    temperature: 0.1
+
+# ─────────────────────────────── engagement defaults ───────────────────────
+engagement:
+  pause_before_exploit: true     # LangGraph HITL interrupt before any exploit step
+  max_steps_per_phase: 20
+  per_target_rate_limit_per_min: 6
+  passive_only_recon: true        # never run active recon unless explicitly overridden
+
+# ─────────────────────────────── neo4j (optional) ───────────────────────────
+neo4j:
+  uri: bolt://localhost:7687
+  user: neo4j
+  database: redteam
+
+# ─────────────────────────────── runtime ────────────────────────────────────
+audit:
+  enabled: true
+  file: ./audit_log.jsonl

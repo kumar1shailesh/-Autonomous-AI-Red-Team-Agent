@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctf-redteam-trainer"
+version = "0.1.0"
+description = "CTF / lab red-team training orchestrator — LangGraph + simulated exploits + Neo4j attack graph. Lab-scope hard-locked."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shailesh Yadav" }]
+keywords = ["ctf", "training", "langgraph", "neo4j", "education", "purple-team"]
+
+[project.scripts]
+trainer = "redteam_trainer.cli:app"
+trainer-serve = "redteam_trainer.api.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"

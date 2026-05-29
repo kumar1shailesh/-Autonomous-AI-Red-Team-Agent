@@ -1,0 +1,28 @@
+# Engagement scope — the operator's declaration of what this run is
+# authorized to touch. The scope validator REQUIRES at least one of `cidrs`
+# or `hostnames` to be populated before the orchestrator will start.
+#
+# All entries are additionally clamped against the framework's hard-coded
+# "lab only" categories (RFC 1918, loopback, *.thm/*.htb/*.lab/*.local).
+# Anything that doesn't satisfy a category is rejected — the YAML cannot
+# widen the hard ceiling.
+
+version: 1
+
+# Engagement metadata (free-text, written to the audit log)
+engagement_label: "ctf-training-example"
+operator: "you"
+reason: "personal lab"
+authorisation_ref: "internal-lab-only"
+
+cidrs:
+  - 127.0.0.0/8        # always
+  - 10.10.10.0/24      # example HTB-style lab subnet
+
+hostnames:
+  - localhost
+  - metasploitable.lab
+  - juiceshop.lab
+  - dvwa.lab
+  # Add specific CTF hostnames here, e.g.:
+  # - my-room.thm
